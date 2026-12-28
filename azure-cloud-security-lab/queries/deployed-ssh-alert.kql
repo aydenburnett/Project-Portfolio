@@ -1,0 +1,11 @@
+Syslog
+| where TimeGenerated > ago(15m)
+| where Computer contains "vm-linux-security"
+| where ProcessName contains "sshd"
+| where SyslogMessage has_any (
+    "Invalid user",
+    "Failed password",
+    "authentication failure"
+)
+| summarize FailedAttempts = count() by Computer
+| where FailedAttempts >= 3

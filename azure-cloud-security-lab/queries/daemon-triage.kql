@@ -1,0 +1,6 @@
+// Transcribed from the daemon query screenshot.
+Syslog
+| where TimeGenerated > ago(2d)
+| where Facility == "daemon"
+| summarize EventCount = count() by SeverityLevel, ProcessName, SyslogMessage
+| order by EventCount desc

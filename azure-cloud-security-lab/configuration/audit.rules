@@ -1,0 +1,11 @@
+# Persistent audit watches transcribed from the lab configuration/evidence.
+# Review on a dedicated, authorized test system before applying.
+# w = writes; a = attribute changes.
+
+-w /etc/passwd -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/sudoers -p wa -k privilege_changes
+-w /etc/sudoers.d/ -p wa -k privilege_changes
+-w /etc/ssh/sshd_config -p wa -k ssh_config
+-w /etc/ssh/sshd_config.d/ -p wa -k ssh_config

@@ -1,0 +1,19 @@
+// Original repeated-SSH-failure detection query from the lab write-up.
+// Counts matching message records, NOT necessarily distinct sessions.
+// Ran successfully; no qualifying bucket was observed during the test.
+Syslog
+| where TimeGenerated > ago(24h)
+| where ProcessName contains "sshd"
+| where SyslogMessage has_any (
+    "Invalid user",
+    "Failed password",
+    "authentication failure"
+)
+| summarize
+    FailedAttempts = count(),
+    FirstSeen = min(TimeGenerated),
+    LastSeen = max(TimeGenerated),
+    AttemptDetails = make_set(SyslogMessage, 10)
+    by Computer, bin(TimeGenerated, 15m)
+| where FailedAttempts >= 3
+| order by FailedAttempts desc

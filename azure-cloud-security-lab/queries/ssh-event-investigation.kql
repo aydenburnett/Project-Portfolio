@@ -1,0 +1,12 @@
+// Reconstructed investigative query based on the observed Syslog fields
+// and the recorded repeated-failure filter. Not an exact live export.
+Syslog
+| where TimeGenerated > ago(24h)
+| where ProcessName contains "sshd"
+| where SyslogMessage has_any (
+    "Invalid user",
+    "Failed password",
+    "authentication failure"
+)
+| project TimeGenerated, Computer, Facility, SeverityLevel, ProcessName, SyslogMessage
+| order by TimeGenerated desc
